@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pictionary — Player</title>
+    <link rel="stylesheet" href="/common.css" />
+  </head>
+  <body>
+    <div class="container mobile">
+      <header>
+        <h1>Pictionary — Игрок</h1>
+      </header>
+
+      <div id="join">
+        <div class="card">
+          <label>Код игры</label>
+          <input id="code" placeholder="AB12" maxlength="4" />
+
+          <label>Название команды</label>
+          <input id="team" placeholder="Панды" />
+
+          <button id="joinBtn">Войти</button>
+        </div>
+      </div>
+
+      <div id="joined" style="display:none">
+        <p class="badge">Вы в лобби. Ожидайте начала игры.</p>
+        <div class="center">
+          <h2 id="teamName">—</h2>
+          <p>Когда начнётся ваш ход, нажмите «Показать слово» ниже —
+          слово появится на этом экране.</p>
+        </div>
+        <div class="actions" id="turnActions" style="display:none">
+          <button id="playerShowWord">Показать слово</button>
+        </div>
+      </div>
+
+      <div id="play" style="display:none">
+        <p class="badge">Ваш ход! Покажите слово только рисующему.</p>
+        <div id="word" class="word">Нажмите «Показать слово»</div>
+      </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/mobile.js"></script>
+  </body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pictionary — Host</title>
+    <link rel="stylesheet" href="/common.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Pictionary — Host</h1>
+        <p class="muted">Покажите этот экран на большом дисплее</p>
+      </header>
+
+      <section id="setup">
+        <button id="create">Создать игру</button>
+        <h3>Выберите набор слов</h3>
+        <textarea id="words" rows="6" placeholder="По одному фильму на строку"></textarea>
+        <div class="actions">
+          <button id="loadMovies">Загрузить популярные фильмы</button>
+        </div>
+      </section>
+
+      <section id="lobby" class="hidden">
+        <h2>Лобби</h2>
+        <div id="codeWrap" class="hidden">
+          <p>Код для подключения:</p>
+          <div id="code" class="code">— — — —</div>
+        </div>
+        <div id="teams" class="teams"></div>
+        <div class="actions">
+          <button id="start" disabled>Начать игру</button>
+        </div>
+      </section>
+
+      <section id="round" class="hidden">
+        <h2>Ход команды: <span id="turnTeam">—</span></h2>
+        <div id="wordWrap" class="word-wrap">
+          <div id="word" class="word">Ожидание команды...</div>
+        </div>
+        <div class="actions">
+          <button id="next">Следующая команда</button>
+        </div>
+      </section>
+
+      <footer>
+        <p>Игроки подключаются на телефоне по адресу: <strong id="hostUrl"></strong></p>
+      </footer>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/movies.js"></script>
+    <script src="/host.js"></script>
+  </body>
+</html>
